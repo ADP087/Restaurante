@@ -27,6 +27,48 @@ main {
 
 form {
     width: 50%;
-    height: 90%;
     padding: 30px;
+    background-color: lightgoldenrodyellow;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 8px;
+    gap: 10px;
+}
+
+form #nome-mesa{
+    width: 80%;
+    height: 50px;
+    border-radius: 8px;
+    border: none;
+    padding: 8px;
+}
+
+form .info-pedidos {
+    width: 90%;
+    height: 300px;
+    margin: 10px;
+    background-color: lightgray;
+    border-radius: 10px;
+}
+
+form button {
+    cursor: pointer;
+    border-radius: 5px;
+    border: none;
+    font-size: 1rem;
+}
+
+form .button-add {
+    width: 40%;
+    padding: 5px;
+}
+
+form h3 {
+    display: flex;
+}
+
+form .button-registrar {
+    width: 70%;
+    padding: 8px;
 }
