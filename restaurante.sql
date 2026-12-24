@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 01/12/2026 às 20:09
--- Versão do servidor: 10.11.19-MariaDB
--- Versão do PHP: 8.5.13
+-- Tempo de geração: 22/12/2026 às 20:08
+-- Versão do servidor: 10.4.32-MariaDB
+-- Versão do PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -33,7 +33,7 @@ CREATE TABLE `funcionarios` (
   `telefone` varchar(20) DEFAULT NULL,
   `email` varchar(150) NOT NULL,
   `senha` varchar(255) NOT NULL,
-  `cargo` enum('proprietario','garcom','cozinheiro') NOT NULL
+  `cargo` enum('admin','garcom','cozinheiro','balcao') NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -99,7 +99,8 @@ ALTER TABLE `itens_pedido`
 -- Índices de tabela `pedidos`
 --
 ALTER TABLE `pedidos`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_pedidos_garcom` (`id_garcom`);
 
 --
 -- Índices de tabela `produtos`
@@ -150,7 +151,7 @@ ALTER TABLE `itens_pedido`
 -- Restrições para tabelas `pedidos`
 --
 ALTER TABLE `pedidos`
-  ADD CONSTRAINT `pedidos_ibfk_1` FOREIGN KEY (`id`) REFERENCES `funcionarios` (`id`);
+  ADD CONSTRAINT `fk_pedidos_garcom` FOREIGN KEY (`id_garcom`) REFERENCES `funcionarios` (`id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
